@@ -8,31 +8,26 @@
 # Core CLI Tools
 # ============================================
 
-brew "coreutils"                     # GNU core utilities (macOS ones are outdated)
-brew "moreutils"                     # Useful utilities like `sponge`
-brew "findutils"                     # GNU `find`, `locate`, `updatedb`, `xargs`
-brew "gnu-sed"                       # GNU `sed`
-brew "bash"                          # Modern Bash
-brew "bash-completion@2"             # Bash tab completions
-brew "wget"                          # Download tool
-brew "gnupg"                         # PGP signing for commits
 brew "git"                           # Version control
 brew "git-lfs"                       # Git Large File Storage
 brew "gh"                            # GitHub CLI
-
-# ============================================
-# Modern CLI Replacements
-# ============================================
-
-brew "vim"                           # Updated Vim
-brew "grep"                          # Updated grep
+brew "gnupg"                         # PGP signing for commits
+brew "wget"                          # Download tool
 brew "openssh"                       # Updated SSH
-brew "screen"                        # Terminal multiplexer (classic)
+brew "ssh-copy-id"                   # Install SSH keys on remote
+brew "tmux"                          # Terminal multiplexer
+brew "trash"                         # Move files and directories to macOS Trash
+
+# ============================================
+# Modern CLI Tools
+# ============================================
+
+brew "grep"                          # Updated grep
 brew "ripgrep"                       # Fast grep alternative (rg)
 brew "bat"                           # Cat with syntax highlighting
 brew "eza"                           # Modern ls replacement
 brew "fd"                            # Fast find alternative
-brew "tldr"                          # Simplified man pages
+brew "tlrc"                          # Official tldr client written in Rust
 brew "jq"                            # JSON processor
 brew "yq"                            # YAML processor
 brew "tree"                          # Directory tree viewer
@@ -51,55 +46,60 @@ brew "starship"                      # Modern cross-shell prompt
 brew "thefuck"                       # Auto-correct failed commands
 
 # ============================================
-# Version Managers
+# Languages, Package & Version Managers
 # ============================================
 
 brew "mise"                          # Universal version manager
 brew "fnm"                           # Fast Node manager
+brew "uv"                            # Fast Python package and project manager
+brew "pnpm"                          # Fast, disk-space-efficient package manager
+brew "go"                            # Go programming language
+brew "lua"                           # Lua scripting
 
 # ============================================
-# Workflow Management
+# Security, Secrets & CI
 # ============================================
 
-tap  "knqyf263/pet"
-brew "knqyf263/pet/pet"              # CLI snippet manager
-
-# ============================================
-# Compression & Archiving
-# ============================================
-
-brew "pigz"                          # Parallel gzip
-brew "zopfli"                        # Better gzip compression
-brew "p7zip"                         # 7-Zip
-brew "xz"                            # XZ compression
-
-# ============================================
-# Networking & Security
-# ============================================
-
+brew "sops"                          # Editor of encrypted files
+brew "age"                           # Simple, modern file encryption
+brew "act"                           # Run GitHub Actions locally
 brew "nmap"                          # Network scanner
-brew "socat"                         # Multipurpose relay
-brew "ssh-copy-id"                   # Install SSH keys on remote
+
+# ============================================
+# Cloud & Kubernetes
+# ============================================
+
+brew "awscli"                        # Official Amazon AWS CLI
+brew "helm"                          # Kubernetes package manager
+brew "kustomize"                     # Kubernetes YAML manifest customization
+brew "kubectx"                       # Switch between kubectl contexts and namespaces
+brew "argocd"                        # GitOps continuous delivery CLI for Kubernetes
+brew "tfenv"                         # Terraform version manager
+brew "k9s"                           # Kubernetes cluster TUI
 
 # ============================================
 # Other Useful Tools
 # ============================================
 
-brew "ack"                           # Source code search
+brew "xz"                            # XZ compression
 brew "imagemagick"                   # Image manipulation
-brew "lua"                           # Lua scripting
-brew "lynx"                          # Terminal web browser
-brew "pv"                            # Pipe viewer (progress)
-brew "rename"                        # Perl-powered file rename
-brew "rlwrap"                        # Readline wrapper
-brew "vbindiff"                      # Visual binary diff
 brew "gmp"                           # GNU multiple precision arithmetic
+
+# ============================================
+# Apps & CLI Casks
+# ============================================
+
+cask "ghostty"                       # GPU-accelerated native terminal emulator
+cask "raycast"                       # Launcher and productivity toolkit
+cask "unnaturalscrollwheels"         # Invert scroll direction for physical mice
+cask "codex"                         # OpenAI coding agent CLI
+cask "gcloud-cli"                    # Google Cloud CLI
 
 # ============================================
 # Fonts (Nerd Fonts)
 # ============================================
 
-cask "font-monaspace-nerd-font"      # GitHub's modern font
+cask "font-monaspice-nerd-font"      # GitHub's modern font
 cask "font-jetbrains-mono-nerd-font" # JetBrains Mono
 cask "font-fira-code-nerd-font"      # Fira Code with ligatures
 cask "font-caskaydia-cove-nerd-font" # Cascadia Code
