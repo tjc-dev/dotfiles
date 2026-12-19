@@ -68,11 +68,3 @@ alias gcyber="\$HOME/.config/ghostty/gconfig cyber"
 alias gminimal="\$HOME/.config/ghostty/gconfig minimal"
 alias gcozy="\$HOME/.config/ghostty/gconfig cozy"
 alias gpro="\$HOME/.config/ghostty/gconfig pro"
-
-# Workflow snippets (pet)
-if command -v pet &>/dev/null; then
-    alias pw='pet search'
-    alias pe='pet exec'
-    alias pn='pet new'
-    alias pl='pet list'
-fi

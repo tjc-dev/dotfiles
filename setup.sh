@@ -5,14 +5,15 @@ set -euo pipefail
 # macOS Setup - Unified Bootstrapper
 # ==============================================
 # Idempotent setup script that combines dotfiles,
+# tool configs (Starship, Atuin, gh, Zed, tmux),
 # Homebrew packages, macOS defaults, Ghostty terminal,
-# zsh enhancements, tmux configuration, cross-agent skills,
+# zsh enhancements, cross-agent skills,
 # and shared global agent instructions.
 #
 # Usage:
 #   ./setup.sh              # Interactive (prompts before each module)
 #   ./setup.sh --all        # Run everything non-interactively
-#   ./setup.sh --module     # Run a specific module (e.g. --brew, --dotfiles, --skills, --agents)
+#   ./setup.sh --module     # Run a specific module (e.g. --brew, --dotfiles, --configs, --skills, --agents)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="$SCRIPT_DIR/logs"
@@ -85,13 +86,14 @@ for arg in "$@"; do
         --all)       RUN_ALL="true" ;;
         --brew)      RUN_MODULE="brew" ;;
         --dotfiles)  RUN_MODULE="dotfiles" ;;
+        --configs)   RUN_MODULE="configs" ;;
         --macos)     RUN_MODULE="macos" ;;
         --ghostty)   RUN_MODULE="ghostty" ;;
         --zsh)       RUN_MODULE="zsh" ;;
         --skills)    RUN_MODULE="skills" ;;
         --agents)    RUN_MODULE="agents" ;;
         --help|-h)
-            echo "Usage: ./setup.sh [--all] [--brew|--dotfiles|--macos|--ghostty|--zsh|--skills|--agents]"
+            echo "Usage: ./setup.sh [--all] [--brew|--dotfiles|--configs|--macos|--ghostty|--zsh|--skills|--agents]"
             exit 0
             ;;
         *)
@@ -107,7 +109,7 @@ log "macOS Setup - $(date)"
 log "Log file: $LOG_FILE"
 echo ""
 
-MODULES=(brew dotfiles macos ghostty zsh skills agents)
+MODULES=(brew dotfiles configs macos ghostty zsh skills agents)
 
 for module in "${MODULES[@]}"; do
     if should_run "$module"; then
