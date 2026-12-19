@@ -1,6 +1,6 @@
 # macOS dotfiles
 
-Unified, idempotent macOS setup for Homebrew packages, dotfiles, macOS defaults, Ghostty, zsh, personal coding agent skills, and shared global agent instructions.
+Unified, idempotent macOS setup for Homebrew packages, home dotfiles, tool configs, macOS defaults, Ghostty, zsh, personal coding agent skills, and shared global agent instructions.
 
 ## Setup
 
@@ -9,11 +9,63 @@ Run the bootstrapper interactively, run every module at once, or run a single mo
 ```sh
 ./setup.sh              # Prompt before each module
 ./setup.sh --all        # Run all modules non-interactively
+./setup.sh --dotfiles   # Run only the home dotfiles module
+./setup.sh --configs    # Run only the tool configs module
+./setup.sh --zsh        # Run only the zsh module
 ./setup.sh --skills     # Run only the cross-agent skills module
 ./setup.sh --agents     # Run only the global agent instructions module
 ```
 
-Available module flags: `--brew`, `--dotfiles`, `--macos`, `--ghostty`, `--zsh`, `--skills`, `--agents`.
+Available module flags: `--brew`, `--dotfiles`, `--configs`, `--macos`, `--ghostty`, `--zsh`, `--skills`, `--agents`.
+
+## Home dotfiles
+
+Curated home-directory dotfiles live in `dotfiles-home/` and are symlinked into `~/` by `./setup.sh --dotfiles`:
+
+| Source | Target path |
+| --- | --- |
+| `dotfiles-home/.editorconfig` | `~/.editorconfig` |
+| `dotfiles-home/.gitconfig` | `~/.gitconfig` |
+| `dotfiles-home/.gitignore_global` | `~/.gitignore` |
+| `dotfiles-home/.hushlogin` | `~/.hushlogin` |
+| `dotfiles-home/.inputrc` | `~/.inputrc` |
+
+### Machine-local Git overrides
+
+`dotfiles-home/.gitconfig` sets shared defaults (`init.defaultBranch = main`, `core.autocrlf = input`, `core.excludesfile = ~/.gitignore`, aliases, color, and diff settings) and includes `~/.gitconfig.local` at the bottom. Put per-machine identity and optional commit signing in `~/.gitconfig.local` so personal details stay out of version control:
+
+```gitconfig
+[user]
+    name = Your Name
+    email = you@example.com
+```
+
+## Tool configs
+
+Sanitized CLI and editor configs live in `config/` and are symlinked file-by-file by `./setup.sh --configs`:
+
+| Source | Target path | Tool |
+| --- | --- | --- |
+| `config/starship.toml` | `~/.config/starship.toml` | Starship prompt |
+| `config/atuin/config.toml` | `~/.config/atuin/config.toml` | Atuin shell history |
+| `config/gh/config.yml` | `~/.config/gh/config.yml` | GitHub CLI |
+| `config/zed/settings.json` | `~/.config/zed/settings.json` | Zed editor |
+| `config/tmux/tmux.conf` | `~/.tmux.conf` | tmux |
+
+Each file is symlinked individually instead of replacing its parent directory so local auth and state files (such as `~/.config/gh/hosts.yml`, Atuin databases/sessions, and Zed local state) stay untouched and untracked.
+
+## Zsh configuration
+
+Running `./setup.sh --zsh` ensures Oh My Zsh is installed, symlinks `zsh/.zprofile` to `~/.zprofile` and `zsh/.zshenv` to `~/.zshenv`, and maintains a managed block inside `~/.zshrc` built from `zsh/*.zsh` (`01-path.zsh` through `06-functions.zsh`) while preserving any lines outside the markers.
+
+## Backups and idempotency
+
+All symlink modules (`--dotfiles`, `--configs`, `--zsh`, `--skills`, `--agents`) are safe to re-run at any time:
+
+- Missing parent directories are created automatically.
+- Existing symlinks that already point to the target file are skipped.
+- Existing symlinks pointing elsewhere are repointed cleanly (`ln -sfn`).
+- Existing non-symlink files or directories are moved to `~/.dotfiles-backups/` before linking so backup copies stay outside active config directories.
 
 ## Cross-agent skills
 

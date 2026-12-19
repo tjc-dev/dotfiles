@@ -1,0 +1,28 @@
+# First define the main format
+format = """
+$directory\
+$git_branch\
+$git_status\
+$python\
+$kubernetes\
+$gcloud\
+$cmd_duration\
+$line_break\
+$character"""
+
+# Then define kubernetes section
+[kubernetes]
+disabled = false
+format = '[$symbol$context( \($namespace\))]($style) '
+style = "yellow bold"
+
+# Add Google Cloud configuration
+[gcloud]
+disabled = false
+format = 'on [$symbol$account(\($region\))]($style) '
+style = "blue bold"
+
+
+[python]
+format = '[$virtualenv]($style) '
+style = "bright-blue"

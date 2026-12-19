@@ -75,7 +75,6 @@ brew "kustomize"                     # Kubernetes YAML manifest customization
 brew "kubectx"                       # Switch between kubectl contexts and namespaces
 brew "argocd"                        # GitOps continuous delivery CLI for Kubernetes
 brew "tfenv"                         # Terraform version manager
-brew "k9s"                           # Kubernetes cluster TUI
 
 # ============================================
 # Other Useful Tools

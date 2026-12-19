@@ -82,6 +82,9 @@
 	excludesfile = ~/.gitignore
 	attributesfile = ~/.gitattributes
 
+	# Convert CRLF to LF on commit, keep LF on checkout.
+	autocrlf = input
+
 	# Treat spaces before tabs and all kinds of trailing whitespace as an error.
 	# [default] trailing-space: looks for spaces at the end of a line
 	# [default] space-before-tab: looks for spaces before tabs at the beginning of a line
@@ -124,11 +127,6 @@
 	changed = green
 	untracked = cyan
 
-[commit]
-
-	# https://help.github.com/articles/signing-commits-using-gpg/
-	gpgsign = true
-
 [diff]
 
 	# Detect copies as well as renames.
@@ -161,23 +159,17 @@
 [url "git@github.com:"]
 
 	insteadOf = "gh:"
-	pushInsteadOf = "github:"
-	pushInsteadOf = "git://github.com/"
-
-[url "git://github.com/"]
-
-	insteadOf = "github:"
 
 [url "git@gist.github.com:"]
 
 	insteadOf = "gst:"
-	pushInsteadOf = "gist:"
-	pushInsteadOf = "git://gist.github.com/"
-
-[url "git://gist.github.com/"]
-
-	insteadOf = "gist:"
 
 [init]
 
 	defaultBranch = main
+
+# Per-machine overrides (user.name, user.email, optional GPG signing, etc.)
+# Kept outside version control so identity and signing stay local.
+[include]
+
+	path = ~/.gitconfig.local

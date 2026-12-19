@@ -59,6 +59,15 @@ if type brew &>/dev/null; then
 fi
 
 # Docker completions
-fpath=($HOME/.docker/completions $fpath)
+if [[ -d "$HOME/.docker/completions" ]]; then
+    fpath=("$HOME/.docker/completions" $fpath)
+fi
 autoload -Uz compinit
 compinit
+
+# Google Cloud SDK completions
+if [[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]]; then
+    source "$HOME/google-cloud-sdk/completion.zsh.inc"
+elif [[ -f "$BREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc" ]]; then
+    source "$BREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
+fi
