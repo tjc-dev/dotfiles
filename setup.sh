@@ -6,12 +6,12 @@ set -euo pipefail
 # ==============================================
 # Idempotent setup script that combines dotfiles,
 # Homebrew packages, macOS defaults, Ghostty terminal,
-# zsh enhancements, and tmux configuration.
+# zsh enhancements, tmux configuration, and cross-agent skills.
 #
 # Usage:
 #   ./setup.sh              # Interactive (prompts before each module)
 #   ./setup.sh --all        # Run everything non-interactively
-#   ./setup.sh --module     # Run a specific module (e.g. --brew, --dotfiles)
+#   ./setup.sh --module     # Run a specific module (e.g. --brew, --dotfiles, --skills)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="$SCRIPT_DIR/logs"
@@ -87,8 +87,9 @@ for arg in "$@"; do
         --macos)     RUN_MODULE="macos" ;;
         --ghostty)   RUN_MODULE="ghostty" ;;
         --zsh)       RUN_MODULE="zsh" ;;
+        --skills)    RUN_MODULE="skills" ;;
         --help|-h)
-            echo "Usage: ./setup.sh [--all] [--brew|--dotfiles|--macos|--ghostty|--zsh]"
+            echo "Usage: ./setup.sh [--all] [--brew|--dotfiles|--macos|--ghostty|--zsh|--skills]"
             exit 0
             ;;
         *)
@@ -104,7 +105,7 @@ log "macOS Setup - $(date)"
 log "Log file: $LOG_FILE"
 echo ""
 
-MODULES=(brew dotfiles macos ghostty zsh)
+MODULES=(brew dotfiles macos ghostty zsh skills)
 
 for module in "${MODULES[@]}"; do
     if should_run "$module"; then
