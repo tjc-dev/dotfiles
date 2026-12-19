@@ -40,17 +40,9 @@ else
     log "  WARNING: Some Brewfile packages may not have installed correctly"
 fi
 
-# Create GNU coreutils symlink if missing
-BREW_PREFIX=$(brew --prefix)
-if [[ -f "${BREW_PREFIX}/bin/gsha256sum" ]] && [[ ! -f "${BREW_PREFIX}/bin/sha256sum" ]]; then
-    ln -s "${BREW_PREFIX}/bin/gsha256sum" "${BREW_PREFIX}/bin/sha256sum"
-    log_change "Created sha256sum symlink"
-else
-    log_skip "sha256sum symlink"
-fi
-
 # Setup fzf key bindings if not already done
 if command -v fzf &>/dev/null; then
+    BREW_PREFIX=$(brew --prefix)
     FZF_INSTALL="${BREW_PREFIX}/opt/fzf/install"
     if [[ -f "$FZF_INSTALL" ]] && [[ ! -f ~/.fzf.zsh ]] && [[ ! -f ~/.fzf.bash ]]; then
         "$FZF_INSTALL" --key-bindings --completion --no-update-rc --no-bash --no-fish
