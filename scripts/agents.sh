@@ -7,6 +7,7 @@
 #   - ~/.claude/CLAUDE.md         (Claude Code)
 #   - ~/.codex/AGENTS.md          (Codex)
 #   - ~/.gemini/config/AGENTS.md  (Antigravity)
+#   - ~/.omp/agent/AGENTS.md      (Oh My Pi / omp)
 
 REPO_DIR="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 AGENTS_SRC="$REPO_DIR/agents/AGENTS.md"
@@ -111,6 +112,7 @@ sync_agents_module() {
         "$HOME/.claude/CLAUDE.md"
         "$HOME/.codex/AGENTS.md"
         "$HOME/.gemini/config/AGENTS.md"
+        "$HOME/.omp/agent/AGENTS.md"
     )
 
     local dest

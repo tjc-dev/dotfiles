@@ -85,11 +85,11 @@ Running `./setup.sh --skills` (or `./setup.sh --all`) creates per-skill symlinks
 
 | Target path | Agents |
 | --- | --- |
-| `~/.agents/skills/<name>` | Codex, Antigravity |
+| `~/.agents/skills/<name>` | Codex, Antigravity, Oh My Pi (`omp`) |
 | `~/.gemini/config/skills/<name>` | Antigravity |
 | `~/.claude/skills/<name>` | Claude Code |
 
-Codex natively discovers `~/.agents/skills/`, so setup leaves `~/.codex/skills/` untouched (preserving `~/.codex/skills/.system`).
+Codex and Oh My Pi (`omp`) natively discover `~/.agents/skills/`, so no separate skills symlink is needed for `omp` and setup leaves `~/.codex/skills/` untouched (preserving `~/.codex/skills/.system`).
 
 Each skill directory is symlinked individually instead of replacing the parent skills folder. Tool-managed and vendor skills that live in those directories (such as AWS CLI skills, Orca, Paseo, Helmor, Solana, and lockfiles) stay untouched.
 
@@ -104,8 +104,8 @@ Setup is safe to re-run at any time:
 ### Adding, editing, or removing a skill
 
 1. Create a directory under `skills/<skill-name>/` with a `SKILL.md` file containing YAML frontmatter (`name` and `description`).
-2. Run `./setup.sh --skills` to link the new skill across Antigravity, Claude Code, and Codex.
-3. To edit a skill, update `skills/<skill-name>/SKILL.md` directly. All three agents read through the symlinks immediately without re-running setup.
+2. Run `./setup.sh --skills` to link the new skill across Antigravity, Claude Code, Codex, and Oh My Pi (`omp`).
+3. To edit a skill, update `skills/<skill-name>/SKILL.md` directly. All four agents read through the symlinks immediately without re-running setup.
 4. To remove a skill, delete `skills/<skill-name>/` and re-run `./setup.sh --skills` to prune the stale symlinks.
 
 ## Global agent instructions
@@ -121,8 +121,9 @@ Running `./setup.sh --agents` (or `./setup.sh --all`) symlinks `agents/AGENTS.md
 | `~/.claude/CLAUDE.md` | Claude Code |
 | `~/.codex/AGENTS.md` | Codex |
 | `~/.gemini/config/AGENTS.md` | Antigravity |
+| `~/.omp/agent/AGENTS.md` | Oh My Pi (`omp`) |
 
-Antigravity automatically discovers standalone global rules in `~/.gemini/config/AGENTS.md` (alongside `~/.gemini/config/skills/`) and deduplicates rules by resolved file path.
+Antigravity automatically discovers standalone global rules in `~/.gemini/config/AGENTS.md` (alongside `~/.gemini/config/skills/`) and deduplicates rules by resolved file path. Oh My Pi (`omp`) reads global instructions from `~/.omp/agent/AGENTS.md` and natively discovers skills in `~/.agents/skills/`, so no separate skills symlink is needed for `omp`.
 
 Setup is safe to re-run at any time:
 
@@ -133,4 +134,4 @@ Setup is safe to re-run at any time:
 
 ### Updating global instructions
 
-Edit `agents/AGENTS.md` directly. Claude Code, Codex, and Antigravity all read through the symlinks immediately without re-running setup.
+Edit `agents/AGENTS.md` directly. Claude Code, Codex, Antigravity, and Oh My Pi (`omp`) all read through the symlinks immediately without re-running setup.
