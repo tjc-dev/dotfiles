@@ -1,6 +1,6 @@
 # macOS dotfiles
 
-Unified, idempotent macOS setup for Homebrew packages, home dotfiles, tool configs, macOS defaults, Ghostty, zsh, personal coding agent skills, and shared global agent instructions.
+Unified, idempotent macOS setup for Homebrew packages, home dotfiles, tool configs, Tern settings and plugins, macOS defaults, Ghostty, zsh, personal coding agent skills, and shared global agent instructions.
 
 ## Setup
 
@@ -11,12 +11,13 @@ Run the bootstrapper interactively, run every module at once, or run a single mo
 ./setup.sh --all        # Run all modules non-interactively
 ./setup.sh --dotfiles   # Run only the home dotfiles module
 ./setup.sh --configs    # Run only the tool configs module
+./setup.sh --tern       # Run only the Tern settings and plugins module
 ./setup.sh --zsh        # Run only the zsh module
 ./setup.sh --skills     # Run only the cross-agent skills module
 ./setup.sh --agents     # Run only the global agent instructions module
 ```
 
-Available module flags: `--brew`, `--dotfiles`, `--configs`, `--macos`, `--ghostty`, `--zsh`, `--skills`, `--agents`.
+Available module flags: `--brew`, `--dotfiles`, `--configs`, `--tern`, `--macos`, `--ghostty`, `--zsh`, `--skills`, `--agents`.
 
 ## Home dotfiles
 
@@ -53,6 +54,19 @@ Sanitized CLI and editor configs live in `config/` and are symlinked file-by-fil
 | `config/tmux/tmux.conf` | `~/.tmux.conf` | tmux |
 
 Each file is symlinked individually instead of replacing its parent directory so local auth and state files (such as `~/.config/gh/hosts.yml`, Atuin databases/sessions, and Zed local state) stay untouched and untracked.
+
+## Tern settings and plugins
+
+Tern preferences and plugins live under `~/Library/Application Support/Tern`. Running `./setup.sh --tern` (or `--all`) links the shared settings and plugin packages:
+
+| Source | Target path |
+| --- | --- |
+| `tern/settings.json` | `~/Library/Application Support/Tern/settings.json` |
+| `tern/plugins/agent-status` | `~/Library/Application Support/Tern/plugins/agent-status` |
+
+`settings.json` keeps Tern preferences (`tab_activity` included). Tern's per-window and last-used view state stays in its separate `state.json` and is not tracked. Each package directory under `tern/plugins/` containing a `plugin.toml` is linked as a whole directory into the plugins folder; add another package there and rerun setup to install it.
+
+Existing real settings or plugin directories are backed up to `~/.dotfiles-backups/` before linking, and a symlink pointing elsewhere is repointed cleanly. Broken plugin symlinks into `tern/plugins/` are removed.
 
 ## Zsh configuration
 

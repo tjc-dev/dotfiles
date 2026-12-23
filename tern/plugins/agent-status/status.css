@@ -1,0 +1,5 @@
+@keyframes as-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

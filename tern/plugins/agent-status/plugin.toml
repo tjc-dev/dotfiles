@@ -1,0 +1,8 @@
+schema = 1
+id = "agent-status"
+name = "Agent Status Icons"
+version = "0.1.0"
+description = "Tab status icons for agents: spinner while working, bell when waiting or finished unseen, check when seen."
+icon = "activity"
+window = "window.luau"
+styles = ["status.css"]
