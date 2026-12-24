@@ -2,10 +2,8 @@
 # ==============================================
 # Module: Tern settings and plugins
 # ==============================================
-# Symlinks Tern's settings.json and each plugin package from tern/ into
-# ~/Library/Application Support/Tern:
-#   - settings.json
-#   - plugins/agent-status/
+# Symlinks settings.json and every package under tern/plugins/ into
+# ~/Library/Application Support/Tern.
 
 REPO_DIR="${1:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 TERN_SRC="$REPO_DIR/tern"

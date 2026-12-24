@@ -63,6 +63,7 @@ Tern preferences and plugins live under `~/Library/Application Support/Tern`. Ru
 | --- | --- |
 | `tern/settings.json` | `~/Library/Application Support/Tern/settings.json` |
 | `tern/plugins/agent-status` | `~/Library/Application Support/Tern/plugins/agent-status` |
+| `tern/plugins/git-toggle` | `~/Library/Application Support/Tern/plugins/git-toggle` |
 
 `settings.json` keeps Tern preferences (`tab_activity` included). Tern's per-window and last-used view state stays in its separate `state.json` and is not tracked. Each package directory under `tern/plugins/` containing a `plugin.toml` is linked as a whole directory into the plugins folder; add another package there and rerun setup to install it.
 

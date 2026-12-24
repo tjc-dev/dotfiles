@@ -1,0 +1,6 @@
+schema = 1
+id = "git-toggle"
+name = "Git Block Toggle"
+version = "1.0.0"
+icon = "branch"
+window = "window.luau"
