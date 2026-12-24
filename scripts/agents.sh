@@ -123,6 +123,12 @@ sync_agents_module() {
     if command -v omp &>/dev/null; then
         omp config set task.perCallModel on
         omp config set task.showResolvedModelBadge true
+        omp config set task.eager preferred
+        omp config set task.autoParallel on
+        omp config set task.isolation.enabled true
+        omp config set task.enableEffort true
+        omp config set display.pinnedAgents full
+        omp config set display.subagentLivePreview true
     fi
 }
 

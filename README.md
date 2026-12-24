@@ -139,7 +139,7 @@ Running `./setup.sh --agents` (or `./setup.sh --all`) symlinks `agents/AGENTS.md
 
 Antigravity automatically discovers standalone global rules in `~/.gemini/config/AGENTS.md` (alongside `~/.gemini/config/skills/`) and deduplicates rules by resolved file path. Oh My Pi (`omp`) reads global instructions from `~/.omp/agent/AGENTS.md` and natively discovers skills in `~/.agents/skills/`, so no separate skills symlink is needed for `omp`.
 
-When `omp` is on `PATH`, agent setup also enables model selection for individual subagents and shows the model each subagent uses in the task widget.
+When `omp` is on `PATH`, setup configures it to favor delegation and look for tasks that can run in parallel. Automatic task splitting requires a native judge model. Each subagent can use a separate checkout, model, and reasoning effort. The terminal lists all running subagents and shows their models and current activity.
 
 Setup is safe to re-run at any time:
 
