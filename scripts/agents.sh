@@ -119,6 +119,11 @@ sync_agents_module() {
     for dest in "${agent_targets[@]}"; do
         link_agent_file "$AGENTS_SRC" "$dest"
     done
+
+    if command -v omp &>/dev/null; then
+        omp config set task.perCallModel on
+        omp config set task.showResolvedModelBadge true
+    fi
 }
 
 sync_agents_module
